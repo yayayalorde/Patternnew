@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Seamless Pattern Maker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Seamless Pattern Maker</h1>
+      <p>Create repeating patterns on iPad, phone, or computer.</p>
+    </div>
+  </header>
+
+  <main class="app">
+    <aside class="controls">
+      <section class="panel">
+        <h2>1. Drawings</h2>
+        <label class="upload-button">
+          Add PNG drawings
+          <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" multiple />
+        </label>
+        <button id="clearImages" class="secondary">Remove all drawings</button>
+        <div id="imageList" class="small-text">No drawings selected.</div>
+        <p class="small-text">
+          For the sharpest result, export transparent PNGs from Procreate at
+          least as wide as the Drawing width used below. Larger is better.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>2. Pattern</h2>
+
+        <label>Pattern style
+          <select id="patternStyle">
+            <option>Straight Grid</option>
+            <option>Half Drop</option>
+            <option>Brick</option>
+            <option>Random Grid</option>
+            <option>Random Scatter</option>
+          </select>
+        </label>
+
+        <div class="grid-two">
+          <label>Tile width
+            <input id="tileWidth" type="number" value="1200" min="100" />
+          </label>
+          <label>Tile height
+            <input id="tileHeight" type="number" value="1200" min="100" />
+          </label>
+          <label>Drawing width
+            <input id="motifWidth" type="number" value="180" min="5" />
+          </label>
+          <label>Columns
+            <input id="columns" type="number" value="5" min="1" />
+          </label>
+          <label>Rows
+            <input id="rows" type="number" value="5" min="1" />
+          </label>
+          <label>Background
+            <input id="background" type="color" value="#ffffff" />
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>3. Random and spacing</h2>
+        <div class="grid-two">
+          <label>Max rotation
+            <input id="rotation" type="number" value="25" min="0" max="360" />
+          </label>
+          <label>Size variation %
+            <input id="sizeVariation" type="number" value="20" min="0" max="90" />
+          </label>
+          <label>Position variation %
+            <input id="positionVariation" type="number" value="25" min="0" max="100" />
+          </label>
+          <label>Minimum gap
+            <input id="minimumGap" type="number" value="20" min="0" />
+          </label>
+          <label>Random seed
+            <input id="seed" type="number" value="1" />
+          </label>
+        </div>
+
+        <label class="checkbox-row">
+          <input id="preventOverlap" type="checkbox" checked />
+          Prevent drawings overlapping
+        </label>
+
+        <button id="newLayout" class="secondary">Generate another arrangement</button>
+      </section>
+
+      <section class="panel">
+        <h2>4. Export</h2>
+
+        <label>Download size
+          <select id="exportSize">
+            <option value="original">Original seamless tile</option>
+            <option value="a4p">A4 portrait - 300 DPI</option>
+            <option value="a4l">A4 landscape - 300 DPI</option>
+            <option value="a3p">A3 portrait - 300 DPI</option>
+            <option value="a3l">A3 landscape - 300 DPI</option>
+            <option value="12x12">12 × 12 inches - 300 DPI</option>
+            <option value="8x8">8 × 8 inches - 300 DPI</option>
+            <option value="6x6">6 × 6 inches - 300 DPI</option>
+            <option value="custom">Custom pixels</option>
+          </select>
+        </label>
+
+        <div class="grid-two">
+          <label>Custom width
+            <input id="customWidth" type="number" value="3000" min="1" />
+          </label>
+          <label>Custom height
+            <input id="customHeight" type="number" value="3000" min="1" />
+          </label>
+        </div>
+
+        <button id="createPattern">Create / refresh preview</button>
+        <button id="downloadTile">Download selected size</button>
+        <button id="downloadPreview" class="secondary">Download A4 preview with guide</button>
+
+        <p id="status" class="status">Add at least one drawing to begin.</p>
+      </section>
+    </aside>
+
+    <section class="preview-area">
+      <div class="preview-header">
+        <div>
+          <h2>A4 pattern preview</h2>
+          <p>Red guide: 10 cm wide × 2 cm high</p>
+        </div>
+        <div class="zoom-controls">
+          <label for="zoomSlider">Zoom</label>
+          <input id="zoomSlider" type="range" min="1" max="5" step="0.1" value="1" />
+          <span id="zoomValue">100%</span>
+          <button id="resetView" class="small-button secondary">Reset</button>
+        </div>
+      </div>
+      <div class="canvas-wrap" id="previewWrap">
+        <canvas id="previewCanvas"></canvas>
+      </div>
+      <p class="preview-help">Drag the preview with your finger, mouse, or Apple Pencil when zoomed in.</p>
+    </section>
+  </main>
+
+  <canvas id="tileCanvas" hidden></canvas>
+  <script src="app.js"></script>
+</body>
+</html>
